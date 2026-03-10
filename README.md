@@ -5,25 +5,25 @@ Maoyan 是一个基于 Qt Widgets 的嵌入式应用，运行在 RK3568 设备�
 - 云端远程查看 → 设备自动推流，退出后设备进入低功耗
 
 ## 功能
-- 摄像头预览（不依赖 OpenGL），本地 UI 与推流编码并行
+- 摄像头预览，本地 UI 与推流编码并行
 - RTMP 推流（H.264/AAC）、RTC 播放链路适配（服务端 SRS）
 - 低延迟编码参数（gop=fps、禁 B 帧、zerolatency）
 - 音频采集/播放：ALSA 双声道 48kHz
-- 人体传感器触发（IO3_D3，示例用 sysfs 轮询）
-- 人脸识别占位（可接 InsightFace），本地 SQLite faces.db
-- 阿里云 IoT 框架：设备拉取云端人脸特征、接收远程查看/退出指令
+- 人体传感器触发（IO3_D3，用 sysfs 轮询）
+- 人脸识别（本地部署 InsightFace），本地 SQLite faces.db
+- 阿里云 IoT ：设备拉取云端人脸特征、接收远程查看/退出指令
 - 轻睡眠管理（背光、帧缓冲 blank、CPU governor），空闲低功耗
 
 ## 目录结构
 - Maoyan.pro：qmake 工程文件
 - main.cpp / mainwindow.*：UI 与状态机（Sleeping/AwakeIdle/Streaming）
 - rtmp_pusher.* / rtmp_puller.*：推流/拉流模块（FFmpeg/ALSA）
-- sensorwatcher.*：人体传感器监听（示例 sysfs 轮询）
-- facereco.*：人脸识别占位（替换为 InsightFace 接入）
+- sensorwatcher.*：人体传感器监听
+- facereco.*：人脸识别
 - facesrepo.*：SQLite faces.db 读写与日志
 - cloudmsgclient.*：阿里云 IoT 框架（MQTT/HTTP 拉取特征）
 - powermanager.*：轻睡眠低功耗控制
-- config.h：云服务器与设备配置（占位示例，勿提交真实密钥）
+- config.h：云服务器与设备配置
 
 ## 构建
 依赖：
@@ -41,16 +41,13 @@ make -j
 ```
 
 ## 运行
-不依赖 X11，推荐 linuxfb：
-```
-QT_QPA_PLATFORM=linuxfb ./Maoyan
-```
+
 按键：
 - 开始推流：触发 RTMP 推流并启动拉流播放
 - 停止推流：停止 A/V 推流与拉流，进入 AwakeIdle；远程退出后进入轻睡眠
 
 ## 配置
-编辑 config.h（占位值，勿提交真实密钥）：
+编辑 config.h：
 - SRS/RTMP：SERVER_IP、RTMP_PORT、APP_NAME、STREAM 名称
 - 音频设备：MIC_DEV、SPK_DEV（双声道）
 - 阿里云 IoT：ALI_PRODUCT_KEY、ALI_DEVICE_NAME、ALI_DEVICE_SECRET、ALI_REGION
@@ -89,7 +86,4 @@ QT_QPA_PLATFORM=linuxfb ./Maoyan
 ## 注意事项
 - 不要提交真实密钥和本地数据库：已在 .gitignore 屏蔽 faces.db、.env、模型等
 - FFmpeg 许可证兼容：以动态链接方式使用，遵循各库许可证
-- OpenGL 驱动异常情况下请用 linuxfb 渲染
 
-## License
-建议使用 MIT 或 Apache-2.0；如需，我可以添加 LICENSE 文件。
