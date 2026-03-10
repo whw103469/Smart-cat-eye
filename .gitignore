@@ -1,0 +1,51 @@
+# Qt build
+*.o
+*.obj
+*.a
+*.so
+*.dll
+*.dylib
+*.exe
+*.app
+*.qmake.stash
+*.pro.user
+*.pro.user.*
+Makefile*
+moc_*.cpp
+ui_*.h
+qrc_*.cpp
+release/
+debug/
+build*/
+bin/
+tmp/
+out/
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
+
+# Logs and caches
+*.log
+*.cache
+
+# Local data and secrets
+.env
+.env.*
+*.pem
+faces.db
+*.db
+models/
+*.onnx
+*.model
+*.bin
+
+# Media
+*.mp4
+*.ts
+*.m3u8
+*.wav
+*.jpg
+*.jpeg
+*.png
